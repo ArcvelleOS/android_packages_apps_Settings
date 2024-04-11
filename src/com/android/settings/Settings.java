@@ -871,4 +871,5 @@ public class Settings extends SettingsActivity {
         }
     }
     public static class ParanoidSettingsActivity extends SettingsActivity { /* empty */}
+    public static class PrivateDnsSettingsActivity extends SettingsActivity { /* empty */}
 }
