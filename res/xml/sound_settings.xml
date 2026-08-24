@@ -187,6 +187,13 @@
             android:defaultValue="false"
             android:order="-108"/>
 
+        <co.aospa.framework.preference.SystemSettingSwitchPreference
+            android:key="bt_wired_coplay_enabled"
+            android:title="@string/bt_wired_coplay_title"
+            android:summary="@string/bt_wired_coplay_summary"
+            android:defaultValue="false"
+            android:order="-109"/>
+
         <Preference
             android:key="audio_output_settings"
             android:title="@string/audio_output_title"
