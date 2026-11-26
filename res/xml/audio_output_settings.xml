@@ -24,6 +24,10 @@
             android:title="@string/audio_output_bluetooth_options"
             android:summary="@string/audio_output_bluetooth_options_summary"
             android:fragment="com.android.settings.sound.BluetoothAudioOptionsSettings" />
+        <Preference android:key="audio_output_sharing"
+            android:title="@string/audio_sharing_page_title"
+            android:summary="@string/audio_sharing_page_summary"
+            android:fragment="com.android.settings.sound.AudioSharingSettings" />
         <Preference android:key="audio_output_switch" android:title="@string/audio_output_switch"
             android:summary="@string/audio_output_switch_summary" />
         <Preference android:key="audio_output_balance" android:title="@string/audio_output_balance"

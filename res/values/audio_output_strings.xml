@@ -38,6 +38,15 @@
     <string name="audio_output_codec_help">Choose a supported codec for this connection. The format updates when Bluetooth confirms the change.</string>
     <string name="audio_output_bluetooth_options">Bluetooth audio options</string>
     <string name="audio_output_bluetooth_options_summary">Fine-tune the audio format for this headset</string>
+    <string name="audio_sharing_page_title">Audio sharing</string>
+    <string name="audio_sharing_page_summary">Share media with multiple audio devices</string>
+    <string name="audio_output_dual_a2dp_title">Share Bluetooth audio</string>
+    <string name="audio_output_dual_a2dp_summary">Play media on two paired Bluetooth audio devices</string>
+    <string name="audio_output_dual_a2dp_need_two">Pair at least two Bluetooth devices that support A2DP before sharing.</string>
+    <string name="audio_output_dual_a2dp_start">Start sharing</string>
+    <string name="audio_output_dual_a2dp_select_two">Select exactly two Bluetooth devices.</string>
+    <string name="audio_output_dual_a2dp_stop">Stop sharing</string>
+    <string name="audio_output_dual_a2dp_request_sent">Bluetooth audio sharing request sent</string>
     <string name="bluetooth_aptx_preferences_title">aptX preferences</string>
     <string name="bluetooth_aptx_preferences_summary">Quality, gaming, and sample-rate options in Qualcomm settings</string>
     <string name="audio_output_switch">Change output or volume</string>

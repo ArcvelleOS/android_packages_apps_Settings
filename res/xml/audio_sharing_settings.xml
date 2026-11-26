@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="utf-8"?>
+<PreferenceScreen xmlns:android="http://schemas.android.com/apk/res/android"
+    android:title="@string/audio_sharing_page_title">
+    <PreferenceCategory android:title="@string/audio_output_controls">
+        <Preference android:key="audio_sharing_dual_a2dp"
+            android:title="@string/audio_output_dual_a2dp_title"
+            android:summary="@string/audio_output_dual_a2dp_summary" />
+        <co.aospa.framework.preference.SystemSettingSwitchPreference
+            android:key="bt_wired_coplay_enabled"
+            android:title="@string/bt_wired_coplay_title"
+            android:summary="@string/bt_wired_coplay_summary"
+            android:defaultValue="false" />
+    </PreferenceCategory>
+</PreferenceScreen>
