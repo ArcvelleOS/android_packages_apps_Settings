@@ -257,14 +257,18 @@ public class AudioOutputSettings extends DashboardFragment {
                             ? R.string.audio_output_none
                             : R.string.audio_output_multiple);
             List<String> names = new ArrayList<>();
-            for (AudioDeviceInfo output : outputs) names.add(output.getProductName().toString());
+            for (AudioDeviceInfo output : outputs) names.add(outputName(output));
             devicePreference.setSummary(String.join(", ", names));
-            capabilities.setVisible(false);
+            capabilities.setTitle(R.string.audio_output_route_formats);
+            for (AudioDeviceInfo output : outputs) {
+                addRouteFormat(context, output, capabilities, report);
+            }
+            capabilities.setVisible(capabilities.getPreferenceCount() > 0);
             note.setVisible(true);
             note.setSummary(
                     outputs.isEmpty()
                             ? R.string.audio_output_no_active_format
-                            : R.string.audio_output_multiple_note);
+                            : R.string.audio_output_route_multiple_note);
             report.append(devicePreference.getTitle())
                     .append('\n')
                     .append(devicePreference.getSummary())
@@ -379,6 +383,86 @@ public class AudioOutputSettings extends DashboardFragment {
                 report.append('\n')
                         .append(getString(R.string.audio_output_report_notes))
                         .toString();
+    }
+
+    private void addRouteFormat(
+            Context context,
+            AudioDeviceInfo output,
+            PreferenceCategory category,
+            StringBuilder report) {
+        String name = outputName(output);
+        if (output.getType() == AudioDeviceInfo.TYPE_BLUETOOTH_A2DP) {
+            BluetoothCodecStatus status = codecStatusForOutput(bluetoothDevice(output));
+            BluetoothCodecConfig config = status == null ? null : status.getCodecConfig();
+            if (config == null) {
+                addInfo(
+                        category,
+                        name,
+                        getString(R.string.audio_output_route_bluetooth_unreported),
+                        report);
+                return;
+            }
+            addInfo(
+                    category,
+                    name,
+                    getString(
+                            R.string.audio_output_route_bluetooth_format,
+                            AudioOutputInfo.reportedCodecName(context, config),
+                            AudioOutputInfo.codecRates(context, config.getSampleRate(), true),
+                            AudioOutputInfo.codecDepths(context, config.getBitsPerSample(), true),
+                            AudioOutputInfo.codecChannels(context, config.getChannelMode(), true)),
+                    report);
+            return;
+        }
+
+        List<AudioProfile> profiles = output.getAudioProfiles();
+        if (profiles.isEmpty()) {
+            addInfo(
+                    category,
+                    name,
+                    getString(R.string.audio_output_route_profile_unreported),
+                    report);
+            return;
+        }
+        List<String> summaries = new ArrayList<>();
+        for (AudioProfile profile : profiles) {
+            summaries.add(
+                    getString(
+                            R.string.audio_output_route_profile_format,
+                            AudioOutputInfo.encoding(context, profile.getFormat()),
+                            AudioOutputInfo.profileSummary(context, profile)));
+        }
+        addInfo(category, name, String.join("\n", summaries), report);
+    }
+
+    private String outputName(AudioDeviceInfo output) {
+        BluetoothDevice device = bluetoothDevice(output);
+        if (device != null && mBluetoothManager != null) {
+            CachedBluetoothDevice cached =
+                    mBluetoothManager.getCachedDeviceManager().findDevice(device);
+            if (cached != null && cached.getName() != null && !cached.getName().isEmpty()) {
+                return cached.getName();
+            }
+        }
+        CharSequence productName = output.getProductName();
+        return productName == null || productName.length() == 0
+                ? getString(AudioOutputInfo.transport(output.getType()))
+                : productName.toString();
+    }
+
+    private BluetoothCodecStatus codecStatusForOutput(BluetoothDevice device) {
+        if (device == null || mBluetoothManager == null) return null;
+        A2dpProfile profile = a2dpProfile();
+        try {
+            if (profile == null
+                    || profile.getConnectionStatus(device) != BluetoothProfile.STATE_CONNECTED) {
+                return null;
+            }
+            return profile.getCodecStatus(device);
+        } catch (IllegalStateException | SecurityException e) {
+            Log.d(TAG, "Bluetooth route format unavailable during service transition", e);
+            return null;
+        }
     }
 
     private void setValue(String key, String value, StringBuilder report) {

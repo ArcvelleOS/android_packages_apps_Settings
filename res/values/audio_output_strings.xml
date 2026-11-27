@@ -21,6 +21,12 @@
     <string name="audio_output_mixer_format">%1$s · %2$s Hz · %3$s channels</string>
     <string name="audio_output_codec_capabilities">Sample rates: %1$s\nBit depths: %2$s\nChannels: %3$s</string>
     <string name="audio_output_multiple_note">More than one default output is routed. Use Media output to select a device before viewing its individual connection details.</string>
+    <string name="audio_output_route_formats">Audio format by output</string>
+    <string name="audio_output_route_multiple_note">Bluetooth entries show the negotiated link format. Wired and USB entries show Android-reported output profiles, not the active app mixer format.</string>
+    <string name="audio_output_route_bluetooth_format">Codec: %1$s\nSample rate: %2$s\nBit depth: %3$s\nChannels: %4$s</string>
+    <string name="audio_output_route_bluetooth_unreported">Bluetooth codec details are not currently reported for this route.</string>
+    <string name="audio_output_route_profile_unreported">Android does not report output profiles for this route.</string>
+    <string name="audio_output_route_profile_format">%1$s · %2$s</string>
     <string name="audio_output_profile_summary">Sample rates: %1$s\nChannel counts: %2$s</string>
     <string name="audio_output_encapsulation">%1$s\nEncapsulation: %2$s</string>
     <string name="audio_output_encapsulation_none">None</string>
